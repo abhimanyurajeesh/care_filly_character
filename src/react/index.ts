@@ -8,6 +8,5 @@ export {
   CAMERA_POSITION,
   CAMERA_TARGET,
   ENVIRONMENT_INTENSITY,
-  SANTA_HAT_CAMERA,
 } from "./FillyScene";
 export type { FillyFreeze, FillyScenePropsInternal } from "./FillyScene";

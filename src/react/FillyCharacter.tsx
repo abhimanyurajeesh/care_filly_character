@@ -66,8 +66,6 @@ export interface FillyCharacterProps {
   background?: string;
   /** Called once after the first frame containing the character has rendered. */
   onReady?: () => void;
-  /** Seasonal headwear over the whole head (default none). */
-  hat?: "santa";
 }
 
 /** Imperative handle exposed through `ref`. */
@@ -106,7 +104,6 @@ export const FillyCharacter = forwardRef<
     dpr = [1, 2],
     background = "transparent",
     onReady,
-    hat,
   },
   ref,
 ) {
@@ -286,7 +283,6 @@ export const FillyCharacter = forwardRef<
           reducedMotion={reducedMotion}
           freeze={freeze}
           onReady={handleReady}
-          hat={hat}
         />
         {orbitControls && <FillyOrbitControls />}
       </Canvas>
