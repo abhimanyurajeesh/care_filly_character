@@ -19,6 +19,8 @@ export type { EyeRig } from "./face";
 export { FillyDecorations } from "./decorations";
 export { buildSantaHat } from "./santaHat";
 export type { SantaHat } from "./santaHat";
+export { buildSunglasses } from "./sunglasses";
+export type { Sunglasses } from "./sunglasses";
 export { placeSurfaceFrame, buildEar, applyEarPose, buildArm, applyArmPose } from "./limbs";
 export type { EarRig, ArmRig } from "./limbs";
 export { ContactShadow, SHADOW } from "./shadow";

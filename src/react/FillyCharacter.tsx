@@ -68,6 +68,8 @@ export interface FillyCharacterProps {
   onReady?: () => void;
   /** Seasonal headwear over the whole head (default none). */
   hat?: "santa";
+  /** Cool sunglasses over the eyes (default none). */
+  glasses?: "sunglasses";
 }
 
 /** Imperative handle exposed through `ref`. */
@@ -107,6 +109,7 @@ export const FillyCharacter = forwardRef<
     background = "transparent",
     onReady,
     hat,
+    glasses,
   },
   ref,
 ) {
@@ -287,6 +290,7 @@ export const FillyCharacter = forwardRef<
           freeze={freeze}
           onReady={handleReady}
           hat={hat}
+          glasses={glasses}
         />
         {orbitControls && <FillyOrbitControls />}
       </Canvas>

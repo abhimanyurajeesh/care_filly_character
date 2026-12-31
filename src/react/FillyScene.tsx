@@ -50,6 +50,8 @@ export interface FillyScenePropsInternal {
   onReady?: () => void;
   /** Seasonal headwear (see FillyModelOptions.hat). */
   hat?: "santa";
+  /** Eyewear (see FillyModelOptions.glasses). */
+  glasses?: "sunglasses";
 }
 
 const TARGET = new THREE.Vector3(...CAMERA_TARGET);
@@ -107,6 +109,7 @@ export function FillyScene({
   freeze,
   onReady,
   hat,
+  glasses,
 }: FillyScenePropsInternal) {
   const scene = useThree((s) => s.scene);
   const invalidate = useThree((s) => s.invalidate);
@@ -128,7 +131,7 @@ export function FillyScene({
 
   // Model lifecycle.
   useEffect(() => {
-    const model = new FillyModel({ hat });
+    const model = new FillyModel({ hat, glasses });
     model.applyPose(animator.pose, animator.time);
     scene.add(model);
     modelRef.current = model;
@@ -138,7 +141,7 @@ export function FillyScene({
       scene.remove(model);
       model.dispose();
     };
-  }, [scene, animator, invalidate, hat]);
+  }, [scene, animator, invalidate, hat, glasses]);
 
   // Deterministic freeze frame: reset → (blink) → stepTo → request one render.
   const freezeAt = freeze?.at;
