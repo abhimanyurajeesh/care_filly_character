@@ -37,6 +37,7 @@ import {
 } from "./limbs";
 import { buildFillyMaterials, type FillyMaterials } from "./materials";
 import { buildSantaHat, type SantaHat } from "./santaHat";
+import { buildSunglasses, type Sunglasses } from "./sunglasses";
 import { ContactShadow } from "./shadow";
 
 /**
@@ -66,6 +67,8 @@ export interface FillyModelOptions {
   irisTexture?: boolean;
   /** Seasonal headwear over the whole head (default none). */
   hat?: "santa";
+  /** Cool sunglasses over the eyes (default none). */
+  glasses?: "sunglasses";
 }
 
 /** Named parts for external tweaking / debugging. */
@@ -96,6 +99,8 @@ export interface FillyParts {
   decorations: THREE.Group;
   /** Present only when built with `hat`. */
   hat?: THREE.Group;
+  /** Present only when built with `glasses`. */
+  glasses?: THREE.Group;
 }
 
 function clampKey(key: PoseKey, v: number): number {
@@ -122,6 +127,7 @@ export class FillyModel extends THREE.Group {
   private readonly decorations: FillyDecorations;
   private readonly fx: THREE.Group;
   private readonly hat: SantaHat | null;
+  private readonly glasses: Sunglasses | null;
   private disposed = false;
 
   constructor(opts: FillyModelOptions = {}) {
@@ -245,6 +251,8 @@ export class FillyModel extends THREE.Group {
       // The horns would poke through the hat, so they are hidden under it.
       this.earL.group.visible = this.earR.group.visible = false;
     }
+    this.glasses = opts.glasses === "sunglasses" ? buildSunglasses() : null;
+    if (this.glasses) bodyGroup.add(this.glasses.group);
 
     this.parts = {
       bodyPivot,
@@ -270,6 +278,7 @@ export class FillyModel extends THREE.Group {
       shadow: this.shadow.mesh,
       decorations: this.decorations.group,
       hat: this.hat?.group,
+      glasses: this.glasses?.group,
     };
   }
 
@@ -381,6 +390,7 @@ export class FillyModel extends THREE.Group {
     this.shadow.dispose();
     this.decorations.dispose();
     this.hat?.dispose();
+    this.glasses?.dispose();
     this.eyeL.arcMaterial.dispose();
     this.eyeR.arcMaterial.dispose();
     this.earL.tile.skeleton.dispose();

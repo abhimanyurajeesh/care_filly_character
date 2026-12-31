@@ -37,6 +37,9 @@ export function App() {
         audioLevel={audio === null ? null : num(audio, 0)}
         blink={blink}
         hat={params.get("hat") === "santa" ? "santa" : undefined}
+        glasses={
+          params.get("glasses") === "sunglasses" ? "sunglasses" : undefined
+        }
       />
     );
   }
